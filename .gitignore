@@ -29,6 +29,7 @@ output/
 .idea/
 *.user
 *.suo
+*.kicad_prl
 *.log
 *.tmp
 Thumbs.db

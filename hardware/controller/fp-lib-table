@@ -1,0 +1,7 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "PewCB.Blank") (type "KiCad") (uri "${KIPRJMOD}/PewCB.Blank.pretty") (options "") (descr ""))
+	(lib (name "esp32-s3") (type "KiCad") (uri "${KIPRJMOD}/esp32-s3") (options "") (descr ""))
+
+ (lib (name "CoreXY_Power") (type "KiCad") (uri "${KIPRJMOD}/CoreXY_Power.pretty") (options "") (descr "CoreXY LMR36520 supply footprints"))
+)
