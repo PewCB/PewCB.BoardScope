@@ -1,4 +1,6 @@
-# BoardScope MVP
+# BoardScope
+
+https://github.com/user-attachments/assets/88b209bd-0a9a-4fee-bfbd-f91dcbd67a95
 
 A local Windows PCB microscope scanner. C#/.NET 10 controls the UVC camera and FluidNC; the browser provides the capture workspace and a tiled OpenSeadragon viewer. Capture, stitching and viewing run locally in the app.
 
