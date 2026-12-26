@@ -25,7 +25,20 @@ Our ESP32-S3FH4R2 Super Mini has **4 MB of flash**. The FluidNC application grew
 
 The custom build is only needed when the regular release and its partition layout do not fit your module. If your module has enough flash for a matching standard build, use the [upstream FluidNC releases](https://github.com/bdring/FluidNC/releases) and [installation guide](https://github.com/bdring/fluidnc-wiki-content/blob/main/installation.md). Choose a release that includes the [merged CoreXY/TMC2209 homing fix](https://github.com/bdring/FluidNC/pull/1910).
 
-## Build and install on the 4 MB Super Mini
+## Download and flash the 4 MB build
+
+For the same **ESP32-S3FH4R2 Super Mini with 4 MB flash**, download `boardscope-fluidnc-esp32s3-4mb.bin` and `SHA256SUMS.txt` from the [BoardScope 4 MB firmware release](https://github.com/PewCB/PewCB.BoardScope/releases/tag/fluidnc-s3-4mb-v1). The combined image already contains the bootloader, partition table, FluidNC, WebUI and BoardScope’s `config.yaml`.
+
+Install esptool with `python -m pip install esptool`. Compare the binary’s SHA-256 with `SHA256SUMS.txt` using `Get-FileHash .\boardscope-fluidnc-esp32s3-4mb.bin` in PowerShell. Back up the controller’s configuration and Wi-Fi settings because this full image replaces them. Disconnect motor power and enter ROM download mode by holding BOOT while pressing RESET, then releasing BOOT. Close serial monitors and replace `COM10` with the download-mode port in these commands.
+
+```powershell
+python -m esptool --chip esp32s3 --port COM10 flash-id
+python -m esptool --chip esp32s3 --port COM10 --baud 115200 write-flash --flash-size 4MB 0x0 boardscope-fluidnc-esp32s3-4mb.bin
+```
+
+Confirm that `flash-id` detects 4 MB before running `write-flash`. Restart normally and follow [First startup and BoardScope](#first-startup-and-boardscope). Review the bundled settings before homing a different stage.
+
+## Build from source for the 4 MB Super Mini
 
 1. Install Python, Git and [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html). Clone the [FluidNC fork](https://github.com/ruddy17/FluidNC) and pin the revision below. It includes the 4 MB layout and the homing fix.
 
