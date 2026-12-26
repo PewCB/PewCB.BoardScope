@@ -2,6 +2,10 @@
 
 A local Windows PCB microscope scanner. C#/.NET 10 controls the UVC camera and FluidNC; the browser provides the capture workspace and a tiled OpenSeadragon viewer. Capture, stitching and viewing run locally in the app.
 
+## Hardware build
+
+The microscope stays fixed while a CoreXY stage moves the PCB underneath it. See the [hardware build guide](hardware/README.md) for parts, printable mounts, and assembly notes.
+
 ## Run
 
 Double-click **Start BoardScope.cmd**, or run `powershell -ExecutionPolicy Bypass -File .\start.ps1` from this folder. Open **http://127.0.0.1:5274/**. The launcher builds the app if it is not already running. It requires the .NET 10 SDK on Windows x64. NuGet packages are restored during the first build; OpenSeadragon and its license are included in the source tree.
